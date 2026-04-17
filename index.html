@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fakemon Generator AI</title>
+  <link rel="stylesheet" href="style-2.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MODAL API BYOK -->
+  <div class="modal-overlay" id="apiModalOverlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="document.getElementById('apiModalOverlay').classList.remove('visible')">&times;</button>
+      <div class="modal-title">⚙️ Provedor de IA (BYOK)</div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+        <div>
+          <label style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px;">Provedor</label>
+          <select id="apiProvider" style="width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 0.9rem; outline:none;">
+              <option value="gemini">Google Gemini</option>
+              <option value="groq">Groq (Llama/Mixtral)</option>
+              <option value="openai">OpenAI (ChatGPT)</option>
+              <option value="xai">xAI (Grok)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px;">Modelo</label>
+          <select id="apiModel" style="width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 0.9rem; outline:none;">
+          </select>
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px;">API Key <span style="font-size: 0.65rem; color: var(--accent-light);">(Salva no navegador)</span></label>
+          <input type="password" id="apiKey" placeholder="Cole sua chave aqui..." style="width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 0.9rem; outline:none;">
+        </div>
+      </div>
+      <button class="btn" style="width: 100%; padding: 10px; font-size: 0.85rem;" onclick="document.getElementById('apiModalOverlay').classList.remove('visible')">Salvar & Fechar</button>
+    </div>
+  </div>
+
+  <!-- BARRA LATERAL -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>⚡ Fakemon AI</h1>
+      <div class="subtitle">Gerador inteligente de Pokémon</div>
+    </div>
+
+    <div class="history-section">
+      <div class="history-title">
+        <span>Histórico</span>
+        <span id="btnClearHistory" style="color: #ef4444; cursor: pointer; text-transform: none; letter-spacing: normal;">Limpar</span>
+      </div>
+      <div class="history-chips" id="historyChips">
+        <!-- Histórico renderizado aqui via JS -->
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="settings-btn" onclick="document.getElementById('apiModalOverlay').classList.add('visible')">
+        ⚙️ Configurar API Key
+      </button>
+
+      <div class="controls">
+        <div class="type-select-row">
+          <select id="tipo1">
+            <option value="aleatório">🎲 Aleatório</option>
+            <option value="Fogo">🔥 Fogo</option>
+            <option value="Água">💧 Água</option>
+            <option value="Planta">🌿 Planta</option>
+            <option value="Elétrico">⚡ Elétrico</option>
+            <option value="Psíquico">🔮 Psíquico</option>
+            <option value="Gelo">❄️ Gelo</option>
+            <option value="Dragão">🐉 Dragão</option>
+            <option value="Sombrio">🌙 Sombrio</option>
+            <option value="Aço">⚙️ Aço</option>
+            <option value="Lutador">🥊 Lutador</option>
+            <option value="Voador">🌪️ Voador</option>
+            <option value="Veneno">☠️ Veneno</option>
+            <option value="Terra">⛰️ Terra</option>
+            <option value="Pedra">🪨 Pedra</option>
+            <option value="Inseto">🐛 Inseto</option>
+            <option value="Fantasma">👻 Fantasma</option>
+            <option value="Normal">⚪ Normal</option>
+            <option value="Fada">✨ Fada</option>
+          </select>
+          <select id="tipo2">
+            <option value="aleatório">🎲 Aleatório</option>
+            <option value="nenhum">Nenhum</option>
+            <option value="Fogo">🔥 Fogo</option>
+            <option value="Água">💧 Água</option>
+            <option value="Planta">🌿 Planta</option>
+            <option value="Elétrico">⚡ Elétrico</option>
+            <option value="Psíquico">🔮 Psíquico</option>
+            <option value="Gelo">❄️ Gelo</option>
+            <option value="Dragão">🐉 Dragão</option>
+            <option value="Sombrio">🌙 Sombrio</option>
+            <option value="Aço">⚙️ Aço</option>
+            <option value="Lutador">🥊 Lutador</option>
+            <option value="Voador">🌪️ Voador</option>
+            <option value="Veneno">☠️ Veneno</option>
+            <option value="Terra">⛰️ Terra</option>
+            <option value="Pedra">🪨 Pedra</option>
+            <option value="Inseto">🐛 Inseto</option>
+            <option value="Fantasma">👻 Fantasma</option>
+            <option value="Normal">⚪ Normal</option>
+            <option value="Fada">✨ Fada</option>
+          </select>
+        </div>
+        <button class="btn" id="btnGerar" onclick="gerarFakemon()">✨ Gerar Fakemon</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="main-content">
+    <div class="error-box" id="errorBox"></div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>Sintetizando DNA Fakemon...</div>
+    </div>
+
+    <!-- O CARD EM 2 COLUNAS -->
+    <div class="card" id="card">
+      <div class="card-grid">
+
+        <!-- COLUNA ESQUERDA (LORE) -->
+        <div class="lore-col">
+          <div class="card-header">
+            <div class="card-number" id="cardNumero">#001</div>
+            <div class="card-name" id="cardNome">Carregando</div>
+            <div class="card-category" id="cardCategoria">O Pokémon Vazio</div>
+          </div>
+
+          <div class="types" id="cardTipos"></div>
+
+          <div class="section-label">Entrada da Pokédex</div>
+          <div class="dex-entry" id="cardDex"></div>
+
+          <!-- Prompt de imagem inserido aqui pelo JS dinamicamente -->
+
+          <div class="section-label" style="margin-top: 32px;">Linha de Evolução</div>
+          <div class="evo-section">
+            <div class="evo-line" id="evoLine"></div>
+          </div>
+
+          <div class="section-label">Onde Encontrar</div>
+          <div class="locations-section">
+            <div class="location-list" id="locationList"></div>
+          </div>
+
+          <button class="copy-btn" onclick="copiarFakemon()">📋 Copiar texto</button>
+        </div>
+
+        <!-- COLUNA DIREITA (COMBATE) -->
+        <div class="combat-col">
+          <div>
+            <div class="section-label">Stats Base</div>
+            <div class="stats-container">
+              <div class="stats-grid" id="statsGrid"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label">Habilidades</div>
+            <div class="abilities-row" id="abilitiesRow"></div>
+          </div>
+
+          <div>
+            <div class="section-label">Movepool</div>
+            <div class="moves-section">
+              <div class="moves-tabs">
+                <button class="move-tab active" data-tab="level" onclick="switchMoveTab(this, 'level')">Level Up</button>
+                <button class="move-tab" data-tab="tm" onclick="switchMoveTab(this, 'tm')">TM / HM</button>
+                <button class="move-tab" data-tab="tutor" onclick="switchMoveTab(this, 'tutor')">Tutor</button>
+                <button class="move-tab" data-tab="egg" onclick="switchMoveTab(this, 'egg')">Egg</button>
+              </div>
+              <div class="moves-grid" id="movesGrid"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
